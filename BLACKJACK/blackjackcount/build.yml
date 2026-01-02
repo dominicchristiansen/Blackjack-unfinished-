@@ -1,0 +1,48 @@
+name: CMake Build
+
+on:
+  push:
+    branches:
+      - main         # Trigger build on push to main branch
+  pull_request:
+    branches:
+      - main         # Trigger build on pull request to main branch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest  # Choose the runner type, e.g., ubuntu-latest, macos-latest, windows-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3  # This step checks out the code to the runner
+
+      - name: Set up CMake
+        uses: actions/setup-cmake@v2  # Setup CMake on the runner
+
+      - name: Install dependencies (if needed)
+        run: |
+          sudo apt update
+          sudo apt install -y build-essential  # Install necessary build tools (if needed)
+          sudo apt install -y cmake           # Install CMake if not preinstalled
+
+      - name: Create build directory
+        run: |
+          mkdir -p build
+          cd build
+          cmake ..  # Configure the project using CMake
+
+      - name: Build project
+        run: |
+          cd build
+          cmake --build . --parallel  # Builds the project
+
+      - name: Run tests (if applicable)
+        run: |
+          cd build
+          ctest  # Run tests if you have them defined
+
+      - name: Upload build artifacts (optional)
+        uses: actions/upload-artifact@v3  # Upload build artifacts like executables or logs
+        with:
+          name: build-artifacts
+          path: build/  # Path to the directory containing the build artifacts

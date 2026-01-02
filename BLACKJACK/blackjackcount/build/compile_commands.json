@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/Users/dominicchristiansen/Downloads/CS/blackjackcount/build",
+  "command": "/usr/bin/clang++ -I/Users/dominicchristiansen/Downloads/CS/blackjackcount/include -I/Users/dominicchristiansen/Downloads/CS/blackjackcount/path/to/directory -g -std=gnu++11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX14.2.sdk -o CMakeFiles/main.dir/main.cpp.o -c /Users/dominicchristiansen/Downloads/CS/blackjackcount/main.cpp",
+  "file": "/Users/dominicchristiansen/Downloads/CS/blackjackcount/main.cpp",
+  "output": "CMakeFiles/main.dir/main.cpp.o"
+}
+]
